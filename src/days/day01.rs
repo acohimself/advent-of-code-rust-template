@@ -1,18 +1,21 @@
-use crate::read_input;
+use crate::{measure, read_input};
 
 pub fn solve() {
     let input = read_input(1);
 
-    println!("Part 1: {}", part1(&input));
-    println!("Part 2: {}", part2(&input));
+    let (answer, time) = measure(|| part1(&input));
+    println!("Part 1: {answer} ({time:?})");
+
+    let (answer, time) = measure(|| part2(&input));
+    println!("Part 2: {answer} ({time:?})");
 }
 
-fn part1(input: &str) -> i32 {
+fn part1(input: &str) -> i64 {
     // TODO: Implement part 1
     0
 }
 
-fn part2(input: &str) -> i32 {
+fn part2(input: &str) -> i64 {
     // TODO: Implement part 2
     0
 }

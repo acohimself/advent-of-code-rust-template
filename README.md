@@ -19,10 +19,11 @@ Click "Use this template" on GitHub
 ### 2. Set up for your year
 
 ```bash
-./setup.sh 2025
+./setup.sh        # current year
+./setup.sh 2025   # or a specific year
 ```
 
-This will automatically update the project name and year in all necessary files.
+This updates the package name in `Cargo.toml` and the `YEAR` used for input downloads. It's safe to re-run to switch years. The library is always named `aoc`, so imports like `use aoc::read_input;` never need to change.
 
 ### 3. Set up your session cookie (for automatic input downloads)
 
@@ -72,7 +73,12 @@ cargo test day01 -- --nocapture
 
 # Run actual solution
 cargo run 1
+
+# Run with full optimisations
+cargo run --release 1
 ```
+
+Dev builds are already lightly optimised (`opt-level = 1` in `Cargo.toml`), which is roughly 10x faster than Rust's default and keeps overflow checks, so an overflowing answer panics instead of silently wrapping. Use `--release` when a brute-force solution needs every bit of speed; it's about 2x faster again, but without overflow checks.
 
 ## Utility Functions
 
@@ -87,6 +93,29 @@ let numbers: Vec<i32> = parse_numbers(&input);
 
 // Split by blank lines (for grouped inputs)
 let groups = split_by_blank_lines(&input);
+
+// Run a closure and get its result plus how long it took (used in each day's solve())
+let (answer, time) = measure(|| part1(&input));
+```
+
+### Grid
+
+`src/grid.rs` has a `Grid<T>` for the many map/maze puzzles. Coordinates are `(x, y)` with `(0, 0)` top-left.
+
+```rust
+use crate::Grid;
+
+let grid = Grid::parse(&input);                 // Grid<char>, one row per line
+let nums: Grid<i64> = Grid::parse_tokens(&input); // whitespace-separated values
+
+grid.get(x, y);                // Option<&T>, None outside the grid
+grid.set(x, y, '#');           // panics outside the grid
+grid.find(&'S');               // Option<(x, y)> of the first match
+grid.iter();                   // ((x, y), &value) for every cell
+grid.neighbors4(x, y);         // up/right/down/left values inside the grid
+grid.neighbors8_indices(x, y); // positions of all 8 surrounding cells
+grid.row(y); grid.col(x); grid.transpose();
+println!("{grid}");            // print a Grid<char> while debugging
 ```
 
 ## Project Structure
@@ -97,6 +126,7 @@ let groups = split_by_blank_lines(&input);
 ├── new_day.sh          # Script to generate new days
 ├── src/
 │   ├── lib.rs          # Utility functions
+│   ├── grid.rs         # Grid<T> helper
 │   ├── main.rs         # CLI runner
 │   ├── days.rs         # Module declarations
 │   └── days/

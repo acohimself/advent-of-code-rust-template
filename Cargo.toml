@@ -3,5 +3,14 @@ name = "advent-of-code"
 version = "0.1.0"
 edition = "2024"
 
+# Fixed library name, so `use aoc::...` keeps working when setup.sh renames the package
+[lib]
+name = "aoc"
+
+# Optimise dev builds a bit: ~10x faster than the default, while keeping
+# overflow checks and debug info. Use --release for max speed (no overflow checks).
+[profile.dev]
+opt-level = 1
+
 [dependencies]
-reqwest = { version = "0.12", features = ["blocking"] }
+ureq = "3.5"

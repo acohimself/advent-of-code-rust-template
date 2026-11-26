@@ -1,6 +1,5 @@
-use advent_of_code::days;
+use aoc::{days, LAST_DAY};
 use std::env;
-use std::time::Instant;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -11,27 +10,20 @@ fn main() {
         return;
     }
 
-    let day: u8 = args[1]
-        .parse()
-        .expect("Day must be a number between 1 and 25");
-
-    if !(1..=25).contains(&day) {
-        println!("Day must be between 1 and 25");
-        return;
-    }
+    let day = match args[1].parse::<u8>() {
+        Ok(day) if (1..=LAST_DAY).contains(&day) => day,
+        _ => {
+            println!("Day must be a number between 1 and {}", LAST_DAY);
+            return;
+        }
+    };
 
     println!("Running Day {}", day);
     println!("---");
-
-    let start = Instant::now();
 
     match day {
         1 => days::day01::solve(),
         // Add more days here as you implement them
         _ => println!("Day {} not yet implemented", day),
     }
-
-    let elapsed = start.elapsed();
-    println!("---");
-    println!("Time: {:?}", elapsed);
 }
