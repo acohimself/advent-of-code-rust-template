@@ -25,6 +25,8 @@ Click "Use this template" on GitHub
 
 This updates the package name in `Cargo.toml` and the `YEAR` used for input downloads. It's safe to re-run to switch years. The library is always named `aoc`, so imports like `use aoc::read_input;` never need to change.
 
+The year also sets how many days there are: 25 for events before 2025, 12 from 2025 onwards. `cargo run` and `new_day.sh` only accept days in that range.
+
 ### 3. Set up your session cookie (for automatic input downloads)
 
 Get your session cookie from adventofcode.com:
@@ -45,7 +47,11 @@ export AOC_SESSION=your_session_cookie_here
 set -Ux AOC_SESSION your_session_cookie_here
 ```
 
+The cookie expires after about a month. If downloads start failing with `HTTP 500` or `HTTP 400`, copy a fresh one from your browser.
+
 ### 4. Create a new day
+
+Day 1 is already included in `src/days/day01.rs`. Add the following days with:
 
 ```bash
 ./new_day.sh 2
@@ -123,6 +129,8 @@ println!("{grid}");            // print a Grid<char> while debugging
 ```
 .
 ├── Cargo.toml          # Project configuration
+├── Cargo.lock          # Exact dependency versions
+├── setup.sh            # Script to set the year
 ├── new_day.sh          # Script to generate new days
 ├── src/
 │   ├── lib.rs          # Utility functions

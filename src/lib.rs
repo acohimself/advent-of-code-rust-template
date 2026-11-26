@@ -58,7 +58,7 @@ pub fn read_input(day: u8) -> String {
         println!("Input file not found, attempting to download...");
         match download_input(day) {
             Ok(input) => input,
-            Err(e) => panic!("Failed to download input for day {}: {}\n\nMake sure:\n1. AOC_SESSION environment variable is set\n2. The puzzle for day {} has been released", day, e, day),
+            Err(e) => panic!("Failed to download input for day {}: {}\n\nMake sure:\n1. AOC_SESSION environment variable is set\n2. Your session cookie hasn't expired (they last about a month)\n3. The puzzle for day {} has been released", day, e, day),
         }
     };
 
